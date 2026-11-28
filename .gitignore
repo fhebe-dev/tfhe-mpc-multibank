@@ -1,0 +1,44 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+
+# Rust generated binaries, incremental builds, and temporary targets
+**/target/
+**/target_*/
+**/target-*/
+*.rlib
+*.rmeta
+
+# Local demo outputs, generated data, keys, and state
+private-runtime/
+private-banks/
+native_run_*/
+run_local_*/
+run_output*/
+results_local*/
+**/banks/key-*/
+**/banks/ledger-*/
+**/ledger-*/
+*.key
+*.pem
+*.p12
+*.pfx
+*.bin
+*.parquet
+*.sqlite
+*.db
+*.log
+*.timestamp
+
+# Never commit historical/evidence archives or private environments
+*.zip
+*.tar
+*.tar.gz
+*.7z
+.env
+.env.*
+!example.env

@@ -1,0 +1,20 @@
+[package]
+name = "stage03_collaboration"
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.77.2"
+publish = false
+
+[dependencies]
+ocelot = { git = "https://github.com/GaloisInc/swanky", rev = "553ede0dc97fa6db06d87db395dad4501f0473b1" }
+scuttlebutt = { git = "https://github.com/GaloisInc/swanky", rev = "553ede0dc97fa6db06d87db395dad4501f0473b1" }
+# Release-era resolver constraints retained from Stage 01; no backend upgrade.
+blake3 = "=1.5.1"
+tempfile = "=3.10.1"
+zeroize = "=1.7.0"
+# Already present transitively in the supplied Stage 01 lock. Directly used
+# here for fallible OS entropy acquisition for the production mask.
+rand = "=0.8.8"
+sha2 = "=0.10.9"
+ed25519-dalek = { version = "=2.1.1", default-features = false, features = ["std", "zeroize"] }
+rustix = { version = "=0.38.44", features = ["fs", "process"] }
