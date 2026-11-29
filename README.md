@@ -87,6 +87,10 @@ A repetition performs **two fresh TFHE inputs**, with four real OT truth-table s
 
 The full native verification programme was run by the project owner on a Mac. **This rearranged repository has now passed both locked Rust release builds, 148 MPC Rust tests (with one additional test intentionally ignored), and 21 Python integration tests on the owner's Mac.** The complete native end-to-end demonstration was previously verified in the original Stage 06 implementation, but has not been rerun from this rearranged repository. End-to-end reproducibility from a fresh clone therefore remains unverified. See [benchmarks](docs/benchmarks.md).
 
+## Model and dataset provenance
+
+The repository's 433-feature quantized logistic-regression model was trained by the project author using the **IEEE-CIS Fraud Detection** dataset obtained from Kaggle. The repository includes the resulting coefficient/metadata JSON for research demonstration, **not the underlying competition transaction or identity records**. The identical coefficient file was previously published with the [original TFHE implementation](https://github.com/fhebe-dev/tfhe-rs-fraud-inference-refactor_V4/blob/main/data/LR_weights_quantized.json). Kaggle competition data access and permitted uses remain subject to the [IEEE-CIS competition rules](https://www.kaggle.com/c/ieee-fraud-detection/rules). This repository does not grant rights to redistribute the original Kaggle dataset or assert that the trained model is approved for commercial deployment.
+
 ## Research evidence and publication status
 
 - Historical Stage 06 owner-native evidence: two synthetic encrypted/plaintext integer parity checks and eight real-OT MPC sessions; bounded functional acceptance issued 31 October 2026.
