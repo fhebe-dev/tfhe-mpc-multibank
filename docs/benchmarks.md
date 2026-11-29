@@ -2,7 +2,7 @@
 
 ## Evidence provenance
 
-These results are from the **project owner's original native Apple M1 MacBook Air** Stage 06 execution, accepted for a bounded functional milestone in the **Stage 00 record dated 31 October 2026**. This GitHub-staging copy reorganises the same Rust/model source and adjusts only Python repository-relative paths; **no fresh native run has yet been performed on this rearranged copy**. They are *historical measured results*, not results generated when the user downloads this repository.
+The performance timings and end-to-end TFHE/MPC results below are from the **project owner's original native Apple M1 MacBook Air** Stage 06 execution, accepted for a bounded functional milestone in the **Stage 00 record dated 31 October 2026**. This GitHub-staging copy reorganises the same Rust/model source and adjusts only Python repository-relative paths. **The rearranged repository subsequently passed both locked Rust release builds, 148 MPC Rust tests (with one additional test intentionally ignored), and 21 Python integration tests on the owner's Mac.** The complete native end-to-end demonstration was **not** rerun from this rearranged repository. The timing measurements are historical results, not fresh-clone measurements; end-to-end reproducibility from a fresh clone remains unverified.
 
 Host: Apple M1, 8 GiB RAM, macOS 15.1, arm64. TFHE Rust/Cargo version 1.91.1; MPC version 1.77.2. Separate locked release builds and release-profile tests were used. No tested Linux/x86 throughput or network measurement is established.
 
