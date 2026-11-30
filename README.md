@@ -98,8 +98,3 @@ The repository's 433-feature quantized logistic-regression model was trained by 
 - Earlier Stage 04/05 security-assurance findings remain unresolved, including one Medium test-oracle concern. The functional milestone is not a cryptographic security certification.
 - A poster extended abstract titled *TFHE + OT-Backed MPC for Private Multi-Bank Corroboration* was submitted to FHE.org 2027 on 1 November 2026 (EasyChair #39). **Submission does not mean acceptance.**
 
-## Publishing checklist
-
-Before pushing to a **public** GitHub repository: (1) verify local builds and Python tests; (2) review *all* staged content for passwords, tokens, private keys, paths and identity information; (3) confirm rights to publish the 433-weight model and third-party attribution; (4) make a deliberate licensing choice—`LICENSE` currently reserves rights rather than granting an open-source licence; (5) inspect Git's staged file list and ensure there are no generated keys or runtime files. Do not copy the entire private stage/evidence tree into this repository.
-
-**Licensing:** The `LICENSE` file is a conservative placeholder requiring the owner's decision. No open-source licence is implied.
