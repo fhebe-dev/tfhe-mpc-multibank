@@ -30,29 +30,34 @@ See [verification details and benchmark definitions](docs/benchmarks.md).
 
 ## How the prototype works
 
-~~~text
-TFHE path (simulated Bank A)                Peer-corroboration path (B and C)
+~~~mermaid
+flowchart TB
+    subgraph TFHE["TFHE encrypted inference"]
+        direction TB
+        T1["Bank A: 433 transaction features"]
+        T2["Encrypt features and generate proof of ciphertext knowledge"]
+        T3["Server verifies proof and evaluates encrypted linear model"]
+        T4["Bank A decrypts integer score"]
+        T1 --> T2 --> T3 --> T4
+    end
 
-A's 433 transaction features                B's Boolean indicator e_B
-        |                                   C's Boolean indicator e_C
-        v                                           |
-Encrypt + generate proof of                         v
-ciphertext knowledge                       Chou–Orlandi 1-of-2 OT
-        |                                   (Swanky/Ocelot backend)
-        v                                           |
-Verify proof, evaluate                              v
-encrypted quantized linear model             Masked contributions
-        |                                           |
-        v                                           v
-A decrypts integer score                  A reconstructs e_B OR e_C
-        |                                           |
-        +------------------+------------------------+
-                           |
-                           v
-              Trusted local application fusion
-                           |
-                           v
-              Illustrative human-review category
+    subgraph MPC["OT-backed peer corroboration"]
+        direction TB
+        B1["Bank B: private indicator e_B"]
+        C1["Bank C: private indicator e_C"]
+        B2["B prepares masked OT messages"]
+        C2["C selects its OT message"]
+        O1["Chou–Orlandi 1-of-2 OT (Swanky/Ocelot)"]
+        O2["Signed, session-bound share deliveries"]
+        O3["Bank A reconstructs e_B OR e_C"]
+        B1 --> B2 --> O1
+        C1 --> C2 --> O1
+        O1 --> O2 --> O3
+    end
+
+    T4 --> F["Trusted local application fusion"]
+    O3 --> F
+    F --> R["Illustrative human-review category"]
 ~~~
 
 The MPC construction uses a fresh random bit **r**. Bank B offers **(r XOR e_B, r XOR 1)** as its two OT messages. Bank C selects using **e_C** and receives one masked value **m**. After signed, session-bound deliveries, Bank A computes **r XOR m = e_B OR e_C**. This is implemented with **real Chou–Orlandi OT** from a revision-pinned Swanky/Ocelot backend, not a mocked OT result in the native protocol path.
